@@ -24,22 +24,34 @@ function divide(a, b) {
 }
 
 function operate(num1, operation, num2) {
-    return add(num1, num2)
+    if (operation === "+") {
+        add(num1, num2)
+    } else if (operation === "-") {
+        subtract(num1, num2)
+    } else if (operation === "*") {
+        multiply(num1, num2)
+    } else {
+        divide(num1, num2)
+    }
+}
+
+function updateNumber1(input) {
+    num1 = input;
+}
+
+function updateNumber2(input) {
+    num2 = input;
 }
 
 // Appending the numbers to the display when clicked
-
-function updateNumber(input) {
-    num1 = input;
-}
 
 document.querySelectorAll('.number').forEach(number => {
     number.addEventListener("click", (e) => {
         numberOfClicks++
         if (numberOfClicks === 1) {
-            updateNumber(e.target.textContent)
+            updateNumber1(e.target.textContent)
             console.log(num1)
-            display.textContent = num1   
+            display.textContent = num1
         } else {
             num1 += e.target.textContent
             console.log(num1)
@@ -48,5 +60,12 @@ document.querySelectorAll('.number').forEach(number => {
     })
 })
 
+// Listener for deletion
 
-
+document.querySelector('.all-clear').addEventListener("click", () => {
+    numberOfClicks = 0;
+    display.textContent = 0;
+    num1 = 0;
+    num2 = 0;
+    console.log(num1)
+})
