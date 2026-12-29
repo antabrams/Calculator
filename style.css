@@ -13,29 +13,32 @@ body {
 }
 
 .container {
-    border: 2px solid red;
-    padding: 10px;
+    border: 3px solid #333b4e;
+    padding: 20px;
     width: 30%;
-    height: 40%;
+    height: 50%;
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 40px;
+    border-radius: 20px;
+    background-color: #20283b;
 }
 
 .display {
-    border: 2px solid red;
+    border: 2px solid #333b4e;
     width: 100%;
     height: 20%;
     display: flex;
     align-items: center;
     justify-content: flex-end;
     padding-right: 25px;
-    font-size: 30px
+    font-size: 30px;
+    border-radius: 15px;
+    color: white;
 }
 
 .buttons-container {
-    border: 2px solid red;
     flex: 1;
     width: 100%;
     display: flex;
@@ -48,10 +51,10 @@ button {
     font-size: medium;
     text-align: center;
     border-radius: 10px;
+    cursor: pointer;
 }
 
 .row {
-    border: 2px solid red;
     display: flex;
     justify-content: space-between;
 }
@@ -64,23 +67,116 @@ button {
     flex: 0.17;
 }
 
+#all-clear {
+    background-color: #dc2625;
+    border: none;
+    color: white;
+}
+
+#delete {
+    background-color: #324156;
+    border: none;
+    color: white;
+}
 
 #divide {
-
+    background-color: #9334ea;
+    border: none;
+    color: white;
 }
 
-.second-row {
-
+#seven {
+    background-color: #324156;
+    border: none;
+    color: white;
 }
 
-.third-row {
-
+#eight {
+    background-color: #324156;
+    border: none;
+    color: white;
 }
 
-.fourth-row {
-
+#nine {
+    background-color: #324156;
+    border: none;
+    color: white;
 }
 
-.fifth-row {
+#multiply {
+    background-color: #9334ea;
+    border: none;
+    color: white;
+}
 
+#four {
+    background-color: #324156;
+    border: none;
+    color: white;
+}
+
+#five {
+    background-color: #324156;
+    border: none;
+    color: white;
+}
+
+#six {
+    background-color: #324156;
+    border: none;
+    color: white;
+}
+
+#minus {
+    background-color: #9334ea;
+    border: none;
+    color: white;
+}
+
+#one {
+    background-color: #324156;
+    border: none;
+    color: white;
+}
+
+#two {
+    background-color: #324156;
+    border: none;
+    color: white;
+}
+
+#three {
+    background-color: #324156;
+    border: none;
+    color: white;
+}
+
+#plus {
+    background-color: #9334ea;
+    border: none;
+    color: white;
+}
+
+#one {
+    background-color: #324156;
+    border: none;
+    color: white;
+}
+
+#dot {
+    background-color: #324156;
+    border: none;
+    color: white;
+}
+
+#zero {
+    background-color: #324156;
+    border: none;
+    color: white;
+}
+
+#equal {
+    background-color: #18a34a;
+    border: none;
+    color: white;
 }
