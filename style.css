@@ -67,115 +67,43 @@ button {
     flex: 0.17;
 }
 
-#all-clear {
+.all-clear {
     background-color: #dc2625;
     border: none;
     color: white;
 }
 
-#delete {
+.delete {
     background-color: #324156;
     border: none;
     color: white;
 }
 
-#divide {
+.operation {
     background-color: #9334ea;
     border: none;
     color: white;
 }
 
-#seven {
+.number {
     background-color: #324156;
     border: none;
     color: white;
 }
 
-#eight {
+.dot {
     background-color: #324156;
     border: none;
     color: white;
 }
 
-#nine {
+.zero {
     background-color: #324156;
     border: none;
     color: white;
 }
 
-#multiply {
-    background-color: #9334ea;
-    border: none;
-    color: white;
-}
-
-#four {
-    background-color: #324156;
-    border: none;
-    color: white;
-}
-
-#five {
-    background-color: #324156;
-    border: none;
-    color: white;
-}
-
-#six {
-    background-color: #324156;
-    border: none;
-    color: white;
-}
-
-#minus {
-    background-color: #9334ea;
-    border: none;
-    color: white;
-}
-
-#one {
-    background-color: #324156;
-    border: none;
-    color: white;
-}
-
-#two {
-    background-color: #324156;
-    border: none;
-    color: white;
-}
-
-#three {
-    background-color: #324156;
-    border: none;
-    color: white;
-}
-
-#plus {
-    background-color: #9334ea;
-    border: none;
-    color: white;
-}
-
-#one {
-    background-color: #324156;
-    border: none;
-    color: white;
-}
-
-#dot {
-    background-color: #324156;
-    border: none;
-    color: white;
-}
-
-#zero {
-    background-color: #324156;
-    border: none;
-    color: white;
-}
-
-#equal {
+.equals {
     background-color: #18a34a;
     border: none;
     color: white;
