@@ -1,10 +1,11 @@
 // Reference to variables and DOM nodes
 let num1 = 0;
-const operation = "+";
+let operation = "+";
 let num2 = 0;
 const display = document.querySelector('#result');
 let numberOfClicks = 0;
-
+let numberOfClicks2 = 0;
+let operatorIsClicked = false;
 // Functions for operations
 function add(a, b) {
    return a + b;
@@ -50,11 +51,23 @@ document.querySelectorAll('.number').forEach(number => {
         numberOfClicks++
         if (numberOfClicks === 1) {
             updateNumber1(e.target.textContent)
-            console.log(num1)
+            console.log(`Num1: ${num1}`)
             display.textContent = num1
+        } else if (operatorIsClicked) {
+            numberOfClicks2++;
+
+            if (numberOfClicks2 === 1) {
+                updateNumber2(e.target.textContent);
+                console.log(`Num2: ${num2}`)
+                display.textContent = num2
+            } else {
+                num2 += e.target.textContent
+                console.log(`Num2: ${num2}`)
+                display.textContent = num2
+            }
         } else {
             num1 += e.target.textContent
-            console.log(num1)
+            console.log(`Num1: ${num1}`)
             display.textContent = num1
         }
     })
@@ -64,8 +77,21 @@ document.querySelectorAll('.number').forEach(number => {
 
 document.querySelector('.all-clear').addEventListener("click", () => {
     numberOfClicks = 0;
+    numberOfClicks2 = 0;
     display.textContent = 0;
     num1 = 0;
     num2 = 0;
-    console.log(num1)
+    console.log(`Num1: ${num1}`)
+    console.log(`Num2: ${num2}`)
+    operatorIsClicked = false
+})
+
+
+document.querySelectorAll('.operation').forEach(operator => {
+    operator.addEventListener("click", (e) => {
+        operation = e.target.textContent;
+        console.log(operation)
+        display.textContent = 0
+        operatorIsClicked = true;
+    })
 })
