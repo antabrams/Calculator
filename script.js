@@ -10,7 +10,10 @@ let numberOfClicks = 0;
 let numberOfClicks2 = 0;
 let operatorIsClicked = false;
 let isReadyForNextNumber = true;
-let isAnswered = true;
+
+
+//
+let isAnswered = false;
 
 // Functions for operations
 function add(a, b) {
@@ -88,11 +91,12 @@ document.querySelectorAll('.number').forEach(number => {
         } else if (operatorIsClicked) {
             numberOfClicks2++;
 
-            if (numberOfClicks2 === 1) {
+            if (numberOfClicks2 === 1 || isAnswered) {
                 updateNumber2(e.target.textContent);
                 console.log(`Num2: ${num2}`);
                 display.textContent = num2;
                 isReadyForNextNumber = true;
+                isAnswered = false;
             } else {
                 num2 += e.target.textContent;
                 console.log(`Num2: ${num2}`);
@@ -124,6 +128,7 @@ document.querySelector('.all-clear').addEventListener("click", () => {
 
 document.querySelectorAll('.operation').forEach(operator => {
         operator.addEventListener("click", (e) => {
+            // Evaulates a single pair of numbers at a time
             if (num1 !== 0 && num2 !== 0 && answer === 0) {
                 operate(num1, operation, num2)
                 display.textContent = answer
@@ -149,4 +154,12 @@ document.querySelectorAll('.operation').forEach(operator => {
 
 document.querySelector('.equals').addEventListener("click", () => {
     operate(num1, operation, num2);
+    num1 = answer;
+    answer = 0;
+    num2 = 0;
+    numberOfClicks2 = 0;
+    console.log(`Num1: ${num1}`)
+    console.log(`Num2: ${num2}`)
+    console.log(`Answer: ${answer}`)
+    isAnswered = true
 })
