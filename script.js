@@ -4,6 +4,7 @@ let operation = "+";
 let num2 = 0;
 let answer = 0;
 const display = document.querySelector('#result');
+const dotButton = document.querySelector('.dot')
 
 // These variables are so that the display and numbers arent werid and are the values the user wants
 let numberOfClicks = 0;
@@ -17,20 +18,48 @@ let isAnswered = false;
 
 // Functions for operations
 function add(a, b) {
-   return a + b;
+    let answer = a + b;
+    let stringAnswer = String(answer)
+    if (stringAnswer.includes('.')) {
+        let numberAnswer = Number(stringAnswer)
+        return numberAnswer.toFixed(2)
+    } else {
+        return answer
+    }
 }
 
 
 function subtract(a, b) {
-    return a - b;
+    let answer = a - b;
+    let stringAnswer = String(answer)
+    if (stringAnswer.includes('.')) {
+        let numberAnswer = Number(stringAnswer)
+        return numberAnswer.toFixed(2)
+    } else {
+        return answer
+    }
 }
 
 function multiply(a, b) {
-    return a * b;
+    let answer = a * b;
+    let stringAnswer = String(answer)
+    if (stringAnswer.includes('.')) {
+        let numberAnswer = Number(stringAnswer)
+        return numberAnswer.toFixed(2)
+    } else {
+        return answer
+    }
 }
 
 function divide(a, b) {
-    return a / b;
+    let answer = a / b;
+    let stringAnswer = String(answer)
+    if (stringAnswer.includes('.')) {
+        let numberAnswer = Number(stringAnswer)
+        return numberAnswer.toFixed(2)
+    } else {
+        return answer
+    }
 }
 
 function runCodeWithAddFunction(obj) {
@@ -92,6 +121,7 @@ document.querySelectorAll('.number').forEach(number => {
             numberOfClicks2++;
 
             if (numberOfClicks2 === 1 || isAnswered) {
+                dotButton.removeAttribute('disabled')
                 updateNumber2(e.target.textContent);
                 console.log(`Num2: ${num2}`);
                 console.log(`Num1: ${num1}`)
@@ -132,6 +162,7 @@ document.querySelector('.all-clear').addEventListener("click", () => {
     console.log(`Num1: ${num1}`);
     console.log(`Num2: ${num2}`);
     operatorIsClicked = false;
+    dotButton.removeAttribute('disabled')
 })
 
 
@@ -162,6 +193,7 @@ document.querySelectorAll('.operation').forEach(operator => {
     }
 )
 
+// Calculates and adds the result when clicked, 
 
 document.querySelector('.equals').addEventListener("click", () => {
     if (num1 === "0" && num2 === "0" && operation === "/") {
@@ -194,3 +226,17 @@ document.querySelector('.equals').addEventListener("click", () => {
         isAnswered = true
     }
 })
+
+
+dotButton.addEventListener("click", () => {
+    if (!operatorIsClicked) {
+        num1 += "."
+        dotButton.setAttribute("disabled", '')
+        console.log(`Num1: ${num1}`)
+    } else {
+        num2 += "."
+        dotButton.removeAttribute('disabled')
+    }
+})
+
+
