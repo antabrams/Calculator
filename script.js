@@ -94,19 +94,30 @@ document.querySelectorAll('.number').forEach(number => {
             if (numberOfClicks2 === 1 || isAnswered) {
                 updateNumber2(e.target.textContent);
                 console.log(`Num2: ${num2}`);
+                console.log(`Num1: ${num1}`)
                 display.textContent = num2;
                 isReadyForNextNumber = true;
                 isAnswered = false;
             } else {
-                num2 += e.target.textContent;
-                console.log(`Num2: ${num2}`);
-                display.textContent = num2;
-                isReadyForNextNumber = true;
+                if (num2 === "0") {
+                    updateNumber2("0");
+                } else {
+                    num2 += e.target.textContent;
+                    console.log(`Num2: ${num2}`);
+                    display.textContent = num2;
+                    isReadyForNextNumber = true;
+                }
             }
         } else {
-            num1 += e.target.textContent;
-            console.log(`Num1: ${num1}`);
-            display.textContent = num1;
+            if (num1 === "0") {
+                updateNumber1("0")
+                // num1 = 0;
+                // numberOfClicks = 0;
+            } else {
+                num1 += e.target.textContent;
+                console.log(`Num1: ${num1}`);
+                display.textContent = num1;
+            }
         }
     })
 })
@@ -153,13 +164,33 @@ document.querySelectorAll('.operation').forEach(operator => {
 
 
 document.querySelector('.equals').addEventListener("click", () => {
-    operate(num1, operation, num2);
-    num1 = answer;
-    answer = 0;
-    num2 = 0;
-    numberOfClicks2 = 0;
-    console.log(`Num1: ${num1}`)
-    console.log(`Num2: ${num2}`)
-    console.log(`Answer: ${answer}`)
-    isAnswered = true
+    if (num1 === "0" && num2 === "0" && operation === "/") {
+        alert('You cannot divide by 0, please try again');
+        num1 = 0;
+        num2 = 0;
+        operation = "+"
+        operatorIsClicked = false;
+        numberOfClicks2 = 0;
+        numberOfClicks = 0;
+
+    } else if (num2 === "0" && operation === "/") {
+        alert("Anything you divide by 0 will result in infinity, please try again");
+        num1 = 0;
+        num2 = 0;
+        operation = "+"
+    } else if (num2 === 0) {
+        display.textContent = num1;
+    }
+     else {
+        operate(num1, operation, num2);
+        num1 = 0;
+        answer = 0;
+        num2 = 0;
+        numberOfClicks2 = 0;
+        numberOfClicks = 0;
+        console.log(`Num1: ${num1}`)
+        console.log(`Num2: ${num2}`)
+        console.log(`Answer: ${answer}`)
+        isAnswered = true
+    }
 })
