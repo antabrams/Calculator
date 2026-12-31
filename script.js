@@ -2,10 +2,16 @@
 let num1 = 0;
 let operation = "+";
 let num2 = 0;
+let answer = 0;
 const display = document.querySelector('#result');
+
+// These variables are so that the display and numbers arent werid and are the values the user wants
 let numberOfClicks = 0;
 let numberOfClicks2 = 0;
 let operatorIsClicked = false;
+let isReadyForNextNumber = true;
+let isAnswered = true;
+
 // Functions for operations
 function add(a, b) {
    return a + b;
@@ -24,22 +30,48 @@ function divide(a, b) {
     return a / b;
 }
 
+function runCodeWithAddFunction(obj) {
+    return Function("add", `"use strict";return (${obj});`)(add);
+}
+
+
+function runCodeWithSubtractButton(obj) {
+    return Function("subtract", `"use strict";return (${obj});`)(subtract);
+}
+
+function runCodeWithMultiplyFunction(obj) {
+    return Function("multiply", `"use strict";return (${obj});`)(multiply);
+}
+
+
+function runCodeWithDivideFunction(obj) {
+    return Function("divide", `"use strict";return (${obj});`)(divide);
+}
+
+// Deals with operation whenever the user hits the equal button or has an calculation and wishes to futher use the operations
+
 function operate(num1, operation, num2) {
     if (operation === "+") {
-        add(num1, num2)
+        display.textContent = runCodeWithAddFunction(`add(${num1}, ${num2})`);
+        answer = runCodeWithAddFunction(`add(${num1}, ${num2})`);
     } else if (operation === "-") {
-        subtract(num1, num2)
+        display.textContent = runCodeWithSubtractButton(`subtract(${num1}, ${num2})`);
+        answer = runCodeWithSubtractButton(`subtract(${num1}, ${num2})`);
     } else if (operation === "*") {
-        multiply(num1, num2)
+        display.textContent = runCodeWithMultiplyFunction(`multiply(${num1}, ${num2})`);
+        answer = runCodeWithMultiplyFunction(`multiply(${num1}, ${num2})`);
     } else {
-        divide(num1, num2)
+        display.textContent = runCodeWithDivideFunction(`divide(${num1}, ${num2})`);
+        answer = runCodeWithDivideFunction(`divide(${num1}, ${num2})`);
     }
 }
 
+// Updates the first number so it doesnt have a 0 before the value
 function updateNumber1(input) {
     num1 = input;
 }
 
+// Updates the second number so it doesnt have a 0 before the value
 function updateNumber2(input) {
     num2 = input;
 }
@@ -48,32 +80,34 @@ function updateNumber2(input) {
 
 document.querySelectorAll('.number').forEach(number => {
     number.addEventListener("click", (e) => {
-        numberOfClicks++
+        numberOfClicks++;
         if (numberOfClicks === 1) {
-            updateNumber1(e.target.textContent)
-            console.log(`Num1: ${num1}`)
-            display.textContent = num1
+            updateNumber1(e.target.textContent);
+            console.log(`Num1: ${num1}`);
+            display.textContent = num1;
         } else if (operatorIsClicked) {
             numberOfClicks2++;
 
             if (numberOfClicks2 === 1) {
                 updateNumber2(e.target.textContent);
-                console.log(`Num2: ${num2}`)
-                display.textContent = num2
+                console.log(`Num2: ${num2}`);
+                display.textContent = num2;
+                isReadyForNextNumber = true;
             } else {
-                num2 += e.target.textContent
-                console.log(`Num2: ${num2}`)
-                display.textContent = num2
+                num2 += e.target.textContent;
+                console.log(`Num2: ${num2}`);
+                display.textContent = num2;
+                isReadyForNextNumber = true;
             }
         } else {
-            num1 += e.target.textContent
-            console.log(`Num1: ${num1}`)
-            display.textContent = num1
+            num1 += e.target.textContent;
+            console.log(`Num1: ${num1}`);
+            display.textContent = num1;
         }
     })
 })
 
-// Listener for deletion
+// Clears everything when clicked, user gets a fresh start
 
 document.querySelector('.all-clear').addEventListener("click", () => {
     numberOfClicks = 0;
@@ -81,17 +115,29 @@ document.querySelector('.all-clear').addEventListener("click", () => {
     display.textContent = 0;
     num1 = 0;
     num2 = 0;
-    console.log(`Num1: ${num1}`)
-    console.log(`Num2: ${num2}`)
-    operatorIsClicked = false
+    console.log(`Num1: ${num1}`);
+    console.log(`Num2: ${num2}`);
+    operatorIsClicked = false;
 })
 
 
+// Updates the operation variable when clicked
+
 document.querySelectorAll('.operation').forEach(operator => {
-    operator.addEventListener("click", (e) => {
-        operation = e.target.textContent;
-        console.log(operation)
-        display.textContent = 0
-        operatorIsClicked = true;
-    })
+        operator.addEventListener("click", (e) => {
+            operation = e.target.textContent;
+            console.log(operation);
+            display.textContent = 0;
+            operatorIsClicked = true;
+            isReadyForNextNumber = false;
+            // if (display.textContent !== "0") {
+
+            // }
+        })
+    }
+)
+
+
+document.querySelector('.equals').addEventListener("click", () => {
+    operate(num1, operation, num2);
 })
