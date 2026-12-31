@@ -106,7 +106,6 @@ document.querySelectorAll('.number').forEach(number => {
         }
     })
 })
-
 // Clears everything when clicked, user gets a fresh start
 
 document.querySelector('.all-clear').addEventListener("click", () => {
@@ -125,14 +124,24 @@ document.querySelector('.all-clear').addEventListener("click", () => {
 
 document.querySelectorAll('.operation').forEach(operator => {
         operator.addEventListener("click", (e) => {
-            operation = e.target.textContent;
-            console.log(operation);
-            display.textContent = 0;
-            operatorIsClicked = true;
-            isReadyForNextNumber = false;
-            // if (display.textContent !== "0") {
+            if (num1 !== 0 && num2 !== 0 && answer === 0) {
+                operate(num1, operation, num2)
+                display.textContent = answer
+                num1 = answer;
+                console.log(`Num1: ${num1}`)
+                num2 = 0;
+                console.log(`Num2: ${num2}`)
+                answer = 0;
+                numberOfClicks2 = 0;
+                operation = e.target.textContent;
+            } else {
+                operation = e.target.textContent;
+                console.log(operation);
+                display.textContent = 0;
+                operatorIsClicked = true;
+                isReadyForNextNumber = false;
+            }
 
-            // }
         })
     }
 )
