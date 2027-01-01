@@ -87,6 +87,13 @@ button {
     color: white;
 }
 
+.backspace {
+    background-color: #324156;
+    border: none;
+    color: white;
+    display: flex;
+}
+
 .operation {
     background-color: #9334ea;
     border: none;
@@ -116,3 +123,5 @@ button {
     border: none;
     color: white;
 }
+
+

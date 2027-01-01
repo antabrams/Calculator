@@ -210,6 +210,10 @@ document.querySelector('.equals').addEventListener("click", () => {
         num1 = 0;
         num2 = 0;
         operation = "+"
+        operatorIsClicked = false;
+        numberOfClicks2 = 0;
+        numberOfClicks = 0;
+
     } else if (num2 === 0) {
         display.textContent = num1;
     }
@@ -227,6 +231,7 @@ document.querySelector('.equals').addEventListener("click", () => {
     }
 })
 
+// Appends a dot to existing number
 
 dotButton.addEventListener("click", () => {
     if (!operatorIsClicked) {
@@ -239,4 +244,39 @@ dotButton.addEventListener("click", () => {
     }
 })
 
+// Removes the last number from the whole number
 
+document.querySelector('.backspace').addEventListener("click", () => {
+    if (num2 === 0) {
+            let newNum1 = num1.split('')
+            newNum1.pop()
+            let newNumber1 = newNum1.join('');
+            if (newNumber1 == '') {
+                numberOfClicks = 0;
+                newNumber1 = '0';
+                num1 = newNumber1
+                display.textContent = num1;
+                console.log(`num1: ${num1}`)
+            } else {
+                num1 = newNumber1
+                console.log(`Num1: ${num1}`)
+                display.textContent = num1
+                console.log('working')
+            }
+    } else {
+        let newNum2 = num2.split('')
+        newNum2.pop()
+        let newNumber2 = newNum2.join('')
+        if (newNumber2 == '') {
+            numberOfClicks2 = 0;
+            newNumber2 = '0'
+            num2 = newNumber2
+            display.textContent = num2
+            console.log(`Num2: ${num2}`)
+        } else {
+            num2 = newNumber2
+            console.log(`Num2: ${num2}`)
+            display.textContent = num2
+        }
+    }
+})
