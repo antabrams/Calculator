@@ -4,8 +4,8 @@ let operation = "+";
 let num2 = 0;
 let answer = 0;
 const display = document.querySelector('#result');
-const dotButton = document.querySelector('.dot')
-
+const dotButton = document.querySelector('.dot');
+let isRestarted = true;
 // These variables are so that the display and numbers arent werid and are the values the user wants
 let numberOfClicks = 0;
 let numberOfClicks2 = 0;
@@ -19,46 +19,46 @@ let isAnswered = false;
 // Functions for operations
 function add(a, b) {
     let answer = a + b;
-    let stringAnswer = String(answer)
+    let stringAnswer = String(answer);
     if (stringAnswer.includes('.')) {
-        let numberAnswer = Number(stringAnswer)
-        return numberAnswer.toFixed(2)
+        let numberAnswer = Number(stringAnswer);
+        return numberAnswer.toFixed(2);
     } else {
-        return answer
+        return answer;
     }
 }
 
 
 function subtract(a, b) {
     let answer = a - b;
-    let stringAnswer = String(answer)
+    let stringAnswer = String(answer);
     if (stringAnswer.includes('.')) {
-        let numberAnswer = Number(stringAnswer)
-        return numberAnswer.toFixed(2)
+        let numberAnswer = Number(stringAnswer);
+        return numberAnswer.toFixed(2);
     } else {
-        return answer
+        return answer;
     }
 }
 
 function multiply(a, b) {
     let answer = a * b;
-    let stringAnswer = String(answer)
+    let stringAnswer = String(answer);
     if (stringAnswer.includes('.')) {
-        let numberAnswer = Number(stringAnswer)
-        return numberAnswer.toFixed(2)
+        let numberAnswer = Number(stringAnswer);
+        return numberAnswer.toFixed(2);
     } else {
-        return answer
+        return answer;
     }
 }
 
 function divide(a, b) {
     let answer = a / b;
-    let stringAnswer = String(answer)
+    let stringAnswer = String(answer);
     if (stringAnswer.includes('.')) {
-        let numberAnswer = Number(stringAnswer)
-        return numberAnswer.toFixed(2)
+        let numberAnswer = Number(stringAnswer);
+        return numberAnswer.toFixed(2);
     } else {
-        return answer
+        return answer;
     }
 }
 
@@ -115,37 +115,29 @@ document.querySelectorAll('.number').forEach(number => {
         numberOfClicks++;
         if (numberOfClicks === 1) {
             updateNumber1(e.target.textContent);
-            console.log(`Num1: ${num1}`);
             display.textContent = num1;
         } else if (operatorIsClicked) {
             numberOfClicks2++;
 
-            if (numberOfClicks2 === 1 || isAnswered) {
-                dotButton.removeAttribute('disabled')
+            if (numberOfClicks2 === 1) {
+                dotButton.removeAttribute('disabled');
                 updateNumber2(e.target.textContent);
-                console.log(`Num2: ${num2}`);
-                console.log(`Num1: ${num1}`)
                 display.textContent = num2;
                 isReadyForNextNumber = true;
-                isAnswered = false;
             } else {
                 if (num2 === "0") {
                     updateNumber2("0");
                 } else {
                     num2 += e.target.textContent;
-                    console.log(`Num2: ${num2}`);
                     display.textContent = num2;
                     isReadyForNextNumber = true;
                 }
             }
         } else {
             if (num1 === "0") {
-                updateNumber1("0")
-                // num1 = 0;
-                // numberOfClicks = 0;
+                updateNumber1("0");
             } else {
                 num1 += e.target.textContent;
-                console.log(`Num1: ${num1}`);
                 display.textContent = num1;
             }
         }
@@ -159,10 +151,8 @@ document.querySelector('.all-clear').addEventListener("click", () => {
     display.textContent = 0;
     num1 = 0;
     num2 = 0;
-    console.log(`Num1: ${num1}`);
-    console.log(`Num2: ${num2}`);
     operatorIsClicked = false;
-    dotButton.removeAttribute('disabled')
+    dotButton.removeAttribute('disabled');
 })
 
 
@@ -170,22 +160,19 @@ document.querySelector('.all-clear').addEventListener("click", () => {
 
 document.querySelectorAll('.operation').forEach(operator => {
         operator.addEventListener("click", (e) => {
+            operatorIsClicked = true;
             // Evaulates a single pair of numbers at a time
             if (num1 !== 0 && num2 !== 0 && answer === 0) {
-                operate(num1, operation, num2)
-                display.textContent = answer
+                operate(num1, operation, num2);
+                display.textContent = answer;
                 num1 = answer;
-                console.log(`Num1: ${num1}`)
                 num2 = 0;
-                console.log(`Num2: ${num2}`)
                 answer = 0;
                 numberOfClicks2 = 0;
                 operation = e.target.textContent;
             } else {
                 operation = e.target.textContent;
-                console.log(operation);
                 display.textContent = 0;
-                operatorIsClicked = true;
                 isReadyForNextNumber = false;
             }
 
@@ -216,18 +203,13 @@ document.querySelector('.equals').addEventListener("click", () => {
 
     } else if (num2 === 0) {
         display.textContent = num1;
-    }
-     else {
+    } else {
         operate(num1, operation, num2);
         num1 = 0;
         answer = 0;
         num2 = 0;
         numberOfClicks2 = 0;
         numberOfClicks = 0;
-        console.log(`Num1: ${num1}`)
-        console.log(`Num2: ${num2}`)
-        console.log(`Answer: ${answer}`)
-        isAnswered = true
     }
 })
 
@@ -235,12 +217,11 @@ document.querySelector('.equals').addEventListener("click", () => {
 
 dotButton.addEventListener("click", () => {
     if (!operatorIsClicked) {
-        num1 += "."
-        dotButton.setAttribute("disabled", '')
-        console.log(`Num1: ${num1}`)
+        num1 += ".";
+        dotButton.setAttribute("disabled", '');
     } else {
-        num2 += "."
-        dotButton.removeAttribute('disabled')
+        num2 += ".";
+        dotButton.removeAttribute('disabled');
     }
 })
 
@@ -248,35 +229,387 @@ dotButton.addEventListener("click", () => {
 
 document.querySelector('.backspace').addEventListener("click", () => {
     if (num2 === 0) {
-            let newNum1 = num1.split('')
-            newNum1.pop()
+            let newNum1 = num1.split('');
+            newNum1.pop();
             let newNumber1 = newNum1.join('');
             if (newNumber1 == '') {
                 numberOfClicks = 0;
                 newNumber1 = '0';
-                num1 = newNumber1
+                num1 = newNumber1;
                 display.textContent = num1;
-                console.log(`num1: ${num1}`)
             } else {
-                num1 = newNumber1
-                console.log(`Num1: ${num1}`)
-                display.textContent = num1
-                console.log('working')
+                num1 = newNumber1;
+                display.textContent = num1;
             }
     } else {
-        let newNum2 = num2.split('')
-        newNum2.pop()
-        let newNumber2 = newNum2.join('')
+        let newNum2 = num2.split('');
+        newNum2.pop();
+        let newNumber2 = newNum2.join('');
         if (newNumber2 == '') {
             numberOfClicks2 = 0;
-            newNumber2 = '0'
-            num2 = newNumber2
-            display.textContent = num2
-            console.log(`Num2: ${num2}`)
+            newNumber2 = '0';
+            num2 = newNumber2;
+            display.textContent = num2;
         } else {
-            num2 = newNumber2
-            console.log(`Num2: ${num2}`)
-            display.textContent = num2
+            num2 = newNumber2;
+            display.textContent = num2;
         }
+    }
+})
+
+// Make numbers and operators respond to keyboard events 
+document.addEventListener("keydown", (e) => {
+    key = e.key;
+    switch (key) {
+        case 'c':
+            numberOfClicks = 0;
+            numberOfClicks2 = 0;
+            display.textContent = 0;
+            num1 = 0;
+            num2 = 0;
+            operatorIsClicked = false;
+            dotButton.removeAttribute('disabled');
+            break;
+        case '7':
+            if (operatorIsClicked) {
+                if (num2 === 0) {
+                    updateNumber2(e.key);
+                    display.textContent = num2;
+                } else {
+                    num2 += '7';
+                    display.textContent = num2;
+                }
+            } else if (num1 === 0) {
+                updateNumber1(e.key);
+                display.textContent = num1;
+            } else if (typeof num1 === "string") {
+                num1 += '7';
+                display.textContent = num1;
+            }
+            break;
+        
+        case '8':
+            if (operatorIsClicked) {
+                if (num2 === 0) {
+                    updateNumber2(e.key);
+                    display.textContent = num2;
+                } else {
+                    num2 += '8';
+                    display.textContent = num2;
+                }
+            } else if (num1 === 0) {
+                updateNumber1(e.key)
+                display.textContent = num1;
+            } else if (typeof num1 === "string") {
+                num1 += '8';
+                display.textContent = num1;
+            }
+            break;
+        
+        case '9':
+            if (operatorIsClicked) {
+                if (num2 === 0) {
+                    updateNumber2(e.key);
+                    display.textContent = num2;
+                } else {
+                    num2 += '9';
+                    display.textContent = num2;
+                }
+            } else if (num1 === 0) {
+                updateNumber1(e.key);
+                display.textContent = num1;
+            } else if (typeof num1 === "string") {
+                num1 += '9';
+                display.textContent = num1;
+            }
+            break;
+
+        case '4':
+            if (operatorIsClicked) {
+                if (num2 === 0) {
+                    updateNumber2(e.key);
+                    display.textContent = num2;
+                } else {
+                    num2 += '4';
+                    display.textContent = num2;
+                }
+            } else if (num1 === 0) {
+                updateNumber1(e.key);
+                display.textContent = num1;
+            } else if (typeof num1 === "string") {
+                num1 += '4';
+                display.textContent = num1;
+            }
+            break;
+
+        case '5':
+            if (operatorIsClicked) {
+                if (num2 === 0) {
+                    updateNumber2(e.key);
+                    display.textContent = num2;
+                } else {
+                    num2 += '5';
+                    display.textContent = num2;
+                }
+            } else if (num1 === 0) {
+                updateNumber1(e.key);
+                display.textContent = num1;
+            } else if (typeof num1 === "string") {
+                num1 += '5';
+                display.textContent = num1;
+            }
+            break;
+
+        case '6':
+            if (operatorIsClicked) {
+                if (num2 === 0) {
+                    updateNumber2(e.key);
+                    display.textContent = num2;
+                } else {
+                    num2 += '6';
+                    display.textContent = num2;
+                }
+            } else if (num1 === 0) {
+                updateNumber1(e.key);
+                display.textContent = num1;
+            } else if (typeof num1 === "string") {
+                num1 += '6';
+                display.textContent = num1;
+            }
+            break;
+
+        case '1':
+            if (operatorIsClicked) {
+                if (num2 === 0) {
+                    updateNumber2(e.key);
+                    display.textContent = num2;
+                } else {
+                    num2 += '1';
+                    display.textContent = num2;
+                }
+            } else if (num1 === 0) {
+                updateNumber1(e.key);
+                display.textContent = num1;
+            } else if (typeof num1 === "string") {
+                num1 += '1';
+                display.textContent = num1;
+            }
+            break;
+
+        case '2':
+            if (operatorIsClicked) {
+                if (num2 === 0) {
+                    updateNumber2(e.key);
+                    display.textContent = num2;
+                } else {
+                    num2 += '2';
+                    display.textContent = num2;
+                }
+            } else if (num1 === 0) {
+                updateNumber1(e.key);
+                display.textContent = num1;
+            } else if (typeof num1 === "string") {
+                num1 += '2';
+                display.textContent = num1;
+            }
+            break;
+
+        case '3':
+            if (operatorIsClicked) {
+                if (num2 === 0) {
+                    updateNumber2(e.key);
+                    display.textContent = num2;
+                } else {
+                    num2 += '3';
+                    display.textContent = num2;
+                }
+            } else if (num1 === 0) {
+                updateNumber1(e.key);
+                display.textContent = num1;
+            } else if (typeof num1 === "string") {
+                num1 += '3';
+                display.textContent = num1;
+            }
+            break;
+
+        case '0':
+            if (operatorIsClicked) {
+                if (num2 === 0) {
+                    num1 = 0;
+                } else {
+                    num2 += '0';
+                    display.textContent = num2;
+                }
+            } else if (num1 === 0) {
+                num1 = 0;
+            } else if (typeof num1 === "string") {
+                num1 += '0';
+                display.textContent = num1;
+            }
+            break;
+
+        case '.':
+            if (!operatorIsClicked) {
+                num1 += ".";
+                dotButton.setAttribute("disabled", '');
+            } else {
+                num2 += "."
+                dotButton.removeAttribute('disabled');
+            }
+            break;
+
+        case 'Backspace':
+            if (num2 === 0) {
+                let newNum1 = num1.split('');
+                newNum1.pop();
+                let newNumber1 = newNum1.join('');
+                if (newNumber1 == '') {
+                    numberOfClicks = 0;
+                    newNumber1 = '0';
+                    num1 = newNumber1;
+                    display.textContent = num1;
+                } else {
+                    num1 = newNumber1;
+                    display.textContent = num1;
+                }
+        } else {
+            let newNum2 = num2.split('');
+            newNum2.pop();
+            let newNumber2 = newNum2.join('');
+            if (newNumber2 == '') {
+                numberOfClicks2 = 0;
+                newNumber2 = '0';
+                num2 = newNumber2;
+                display.textContent = num2;
+            } else {
+                num2 = newNumber2;
+                display.textContent = num2;
+            }
+        }
+            break;
+
+        case 'd':
+            if (num1 !== 0 && num2 !== 0 && answer === 0) {
+                operate(num1, operation, num2);
+                display.textContent = answer;
+                num1 = answer;
+                num2 = 0;
+                answer = 0;
+                numberOfClicks2 = 0;
+                operation = '/';
+            } else {
+                operation = '/';
+                display.textContent = 0;
+                // operatorIsClicked = true;
+                isReadyForNextNumber = false;
+                operatorIsClicked = true;
+            }
+
+            break;
+        
+        case 'm':
+            if (num1 !== 0 && num2 !== 0 && answer === 0) {
+                operate(num1, operation, num2);
+                display.textContent = answer;
+                num1 = answer;
+                num2 = 0;
+                answer = 0;
+                numberOfClicks2 = 0;
+                operation = '*';
+            } else {
+                operation = '*';
+                display.textContent = 0;
+                operatorIsClicked = true;
+                isReadyForNextNumber = false;
+            }
+            break;
+        
+        case 's':
+            if (num1 !== 0 && num2 !== 0 && answer === 0) {
+                operate(num1, operation, num2);
+                display.textContent = answer;
+                num1 = answer;
+                num2 = 0;
+                answer = 0;
+                numberOfClicks2 = 0;
+                operation = '-';
+            } else {
+                operation = '-';
+                display.textContent = 0;
+                operatorIsClicked = true;
+                isReadyForNextNumber = false;
+            }
+            break;
+        case 'a':
+            if (num1 !== 0 && num2 !== 0 && answer === 0) {
+                operate(num1, operation, num2);
+                display.textContent = answer;
+                num1 = answer;
+                num2 = 0;
+                answer = 0;
+                numberOfClicks2 = 0;
+                operation = '+';
+            } else {
+                operation = '+';
+                display.textContent = 0;
+                operatorIsClicked = true;
+                isReadyForNextNumber = false;
+            }
+        case 'Enter':
+            if (num1 === "0" && num2 === "0" && operation === "/") {
+                alert('You cannot divide by 0, please try again');
+                num1 = 0;
+                num2 = 0;
+                operation = "+";
+                operatorIsClicked = false;
+                numberOfClicks2 = 0;
+                numberOfClicks = 0;
+        
+            } else if (num2 === "0" && operation === "/") {
+                alert("Anything you divide by 0 will result in infinity, please try again");
+                num1 = 0;
+                num2 = 0;
+                operation = "+";
+                operatorIsClicked = false;
+                numberOfClicks2 = 0;
+                numberOfClicks = 0;
+        
+            } else if (num2 === 0) {
+                display.textContent = num1;
+            } else {
+                if (num1 === "0" && num2 === "0" && operation === "/") {
+                    alert('You cannot divide by 0, please try again');
+                    num1 = 0;
+                    num2 = 0;
+                    operation = "+";
+                    operatorIsClicked = false;
+                    numberOfClicks2 = 0;
+                    numberOfClicks = 0;
+            
+                } else if (num2 === "0" && operation === "/") {
+                    alert("Anything you divide by 0 will result in infinity, please try again");
+                    num1 = 0;
+                    num2 = 0;
+                    operation = "+"
+                    operatorIsClicked = false;
+                    numberOfClicks2 = 0;
+                    numberOfClicks = 0;
+            
+                } else if (num2 === 0) {
+                    display.textContent = num1;
+                    operatorIsClicked = false;
+                } else {
+                    operate(num1, operation, num2);
+                    num1 = 0;
+                    answer = 0;
+                    num2 = 0;
+                    numberOfClicks2 = 0;
+                    numberOfClicks = 0;
+                    operatorIsClicked = false;
+                }
+            }
+            break;
+        default:
+            alert('Invalid key, please enter a number or operation');
     }
 })
